@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Hasil pemodelan</h1><p>Skenario: <b>{{ scen_name }}</b> (n = {{ n }})</p>
+<p class="pill">{% for x in models %}<a class="{{ 'on' if x==m }}" style="padding:4px 10px;border-radius:6px;text-decoration:none;{{ '' if x==m else 'border:1px solid var(--line);color:var(--fg)' }}" href="{{ url_for('model', s=s, m=x) }}">{{ x }}</a>{% endfor %}</p>
+<p>{{ info }}</p><div class="scroll">{{ table|safe }}</div>
+{% if extra %}<h2>Langkah stepwise</h2>{{ extra|safe }}{% endif %}
+{% if plot %}<img src="data:image/png;base64,{{ plot }}">{% endif %}
+<h2>Perbandingan model (LOOCV)</h2><div class="scroll">{{ kinerja|safe }}</div>
+<div class="ok">Model terbaik menurut RMSE LOOCV: <b>{{ terbaik }}</b></div><img src="data:image/png;base64,{{ fbar }}">
+<h2>Perbandingan antar skenario</h2><div class="scroll">{{ antar|safe }}</div>
+<p><a href="{{ url_for('unduh', nama='perbandingan') }}">Unduh perbandingan (CSV)</a></p>
+<p><small>Dikeluarkan — pilihan peneliti: {{ pilihan }}. Cook's D &gt; 4/n: {{ cook }}.</small></p>
+{% endblock %}

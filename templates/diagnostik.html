@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Diagnostik asumsi</h1><p>Skenario: <b>{{ scen_name }}</b> (n = {{ n }})</p>
+{% for nama,a in asumsi %}<h2>{{ nama }}</h2><ul>
+<li>Shapiro-Wilk: W = {{ '%.4f'|format(a.shapiro_W) }}, p = {{ '%.4f'|format(a.shapiro_p) }} → {{ 'normal' if a.shapiro_p>0.05 else 'TIDAK normal' }} (α = 0,05)</li>
+<li>Breusch-Pagan: LM = {{ '%.4f'|format(a.bp_LM) }}, p = {{ '%.4f'|format(a.bp_p) }} → {{ 'homoskedastis' if a.bp_p>0.05 else 'HETEROSKEDASTIS' }} (α = 0,05)</li></ul>{% endfor %}
+<h2>VIF (OLS penuh)</h2>{{ vif|safe }}
+<h2>Pengamatan berpengaruh (Cook's D &gt; 4/n = {{ '%.4f'|format(thr) }})</h2>{{ infl|safe }}
+<img src="data:image/png;base64,{{ fig }}">
+<h2>Daerah dengan residual besar atau Cook's D tinggi</h2>{{ diag|safe }}
+{% endblock %}

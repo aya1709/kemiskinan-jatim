@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1>Simulator estimasi % penduduk miskin</h1><p>Model dilatih pada skenario: <b>{{ scen_name }}</b> (n = {{ n }})</p>
+<form method="get" class="row"><input type="hidden" name="s" value="{{ s }}">
+<label>TPT (%) [{{ '%.2f'|format(rng.TPT[0]) }}–{{ '%.2f'|format(rng.TPT[1]) }}]<input type="number" step="0.05" name="tpt" value="{{ '%.2f'|format(v.tpt) }}"></label>
+<label>RLS (tahun) [{{ '%.2f'|format(rng.RLS[0]) }}–{{ '%.2f'|format(rng.RLS[1]) }}]<input type="number" step="0.05" name="rls" value="{{ '%.2f'|format(v.rls) }}"></label>
+<label>UHH (tahun) [{{ '%.2f'|format(rng.UHH[0]) }}–{{ '%.2f'|format(rng.UHH[1]) }}]<input type="number" step="0.05" name="uhh" value="{{ '%.2f'|format(v.uhh) }}"></label>
+<label>PDRB per kapita (ribu Rp)<input type="number" step="1000" min="1" name="pdrb" value="{{ '%.0f'|format(v.pdrb) }}"></label>
+<label>Wilayah<select name="tipe">{% for t in ['Kabupaten','Kota'] %}<option {{ 'selected' if t==v.tipe }}>{{ t }}</option>{% endfor %}</select></label>
+<input type="hidden" name="dr" value="{{ dr }}"><input type="hidden" name="var" value="{{ var }}"><input type="hidden" name="delta" value="{{ delta }}">
+<button>Hitung</button></form>
+<div class="cards" style="margin-top:16px">{% for m,x in hasil.items() %}<div class="card"><small>{{ m }}</small><div>{{ '%.2f'|format(x) }}%</div></div>{% endfor %}</div>
+<p><small>Rata-rata Jawa Timur (data): {{ '%.2f'|format(mean) }}%. Model terbaik (RMSE LOOCV): {{ terbaik }}.</small></p>
+<div class="note">Estimasi berasal dari 38 pengamatan lintas daerah (cross-sectional). Gunakan sebagai gambaran hubungan antarvariabel, bukan prediksi pasti. Nilai di luar rentang data tidak andal.</div>
+<h2>Bandingkan dengan daerah tertentu</h2>
+<form method="get" class="row"><input type="hidden" name="s" value="{{ s }}">
+{% for k in ['tpt','rls','uhh','pdrb','tipe'] %}<input type="hidden" name="{{k}}" value="{{ v[k] }}">{% endfor %}
+<label>Daerah<select name="dr">{% for d in daerah %}<option {{ 'selected' if d==dr }}>{{ d }}</option>{% endfor %}</select></label>
+<label>Ubah variabel<select name="var">{% for c in ['TPT','RLS','UHH'] %}<option {{ 'selected' if c==var }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Perubahan<input type="number" step="0.1" name="delta" value="{{ delta }}"></label><button>Bandingkan</button></form>
+<p>{{ dr }}: % miskin aktual = <b>{{ '%.2f'|format(aktual) }}%</b>. Estimasi model: {% for m,x in base.items() %}{{ m }} {{ '%.2f'|format(x) }}%{{ ', ' if not loop.last }}{% endfor %}</p>
+<p>Jika {{ var }} berubah {{ '%+.1f'|format(delta) }}: {% for m,x in baru.items() %}{{ m }} {{ '%.2f'|format(x) }}% ({{ '%+.2f'|format(x-base[m]) }}){{ ', ' if not loop.last }}{% endfor %}</p>
+{% endblock %}

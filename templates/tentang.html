@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Tentang</h1>
+<p><b>Tujuan.</b> Menganalisis faktor yang memengaruhi persentase penduduk miskin di 38 kabupaten/kota Jawa Timur.</p>
+<p><b>Variabel.</b> <code>Miskin</code> (% penduduk miskin, respons), <code>TPT</code> (tingkat pengangguran terbuka), <code>RLS</code> (rata-rata lama sekolah), <code>UHH</code> (umur harapan hidup), <code>PDRB_perkapita</code> (dimodelkan sebagai <code>ln_PDRB</code>), <code>Kota</code> (1 = kota, 0 = kabupaten).</p>
+<p><b>Metode.</b> OLS, Stepwise (AIC), dan Ridge (λ dipilih lewat cross-validation); evaluasi dengan LOOCV (untuk Ridge, λ dipilih ulang di tiap fold). Asumsi dicek dengan Shapiro-Wilk, Breusch-Pagan, VIF, dan Cook's distance. Tiga skenario data dibandingkan: data penuh, pilihan peneliti, dan Cook's D.</p>
+<p><b>Keterbatasan.</b> Data lintas daerah dengan n = 38, sehingga hasil menjelaskan hubungan, bukan sebab-akibat maupun prediksi presisi.</p>
+{% endblock %}

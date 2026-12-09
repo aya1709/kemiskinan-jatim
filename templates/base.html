@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemiskinan Jawa Timur</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2433;--card:#fff;--line:#dfe3ea;--ac:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e6e9ef;--card:#1d222b;--line:#323a47;--ac:#6ea8fe}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}
+nav b{margin-right:8px}nav a{color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:6px}nav a.on{background:var(--ac);color:#fff}
+nav form{margin-left:auto}main{max-width:1150px;margin:0 auto;padding:20px}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.card small{color:#7a8496}.card div{font-size:1.5rem;font-weight:600}
+.scroll{overflow-x:auto}.tbl{border-collapse:collapse;font-size:.88rem;background:var(--card)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:4px 9px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+img{max-width:100%;height:auto;background:#fff;border-radius:8px}
+input,select,button{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}.note{background:#fff4d6;color:#4a3b00;padding:10px 14px;border-radius:8px;margin:14px 0}
+.ok{background:#dcf5e3;color:#14451f;padding:10px 14px;border-radius:8px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.row label{display:flex;flex-direction:column;font-size:.85rem;gap:3px}
+.pill a{margin-right:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<nav><b>📊 Kemiskinan Jatim</b>
+{% for p,l in [('ringkasan','Ringkasan data'),('model','Hasil model'),('diagnostik','Diagnostik'),('simulator','Simulator'),('tentang','Tentang')] %}
+<a class="{{ 'on' if page==p }}" href="{{ url_for(p, s=s) }}">{{ l }}</a>{% endfor %}
+{% if page != 'tentang' %}<form method="get">
+{% for k,v in request.args.items() if k!='s' %}<input type="hidden" name="{{k}}" value="{{v}}">{% endfor %}
+<select name="s" onchange="this.form.submit()" title="Skenario data">
+{% for k,nm in scen_names.items() %}<option value="{{k}}" {{ 'selected' if k==s }}>{{ nm }}</option>{% endfor %}</select> <small>n={{ n }}</small></form>{% endif %}
+</nav><main>{% block body %}{% endblock %}</main></body></html>

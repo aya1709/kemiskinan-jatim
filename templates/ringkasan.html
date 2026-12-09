@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<h1>Faktor yang Memengaruhi Persentase Penduduk Miskin di Jawa Timur</h1>
+<div class="cards">
+<div class="card"><small>Jumlah daerah</small><div>{{ total }}</div></div>
+<div class="card"><small>Rata-rata % miskin</small><div>{{ '%.2f'|format(mean) }}</div></div>
+<div class="card"><small>Tertinggi</small><div>{{ '%.2f'|format(top['Miskin']) }}%</div><small>{{ top['Kabupaten_Kota'] }}</small></div>
+<div class="card"><small>Terendah</small><div>{{ '%.2f'|format(low['Miskin']) }}%</div><small>{{ low['Kabupaten_Kota'] }}</small></div></div>
+<h2>Data</h2>
+<form method="get" class="row"><input type="hidden" name="s" value="{{ s }}">
+<label>Wilayah<select name="tipe">{% for t in ['Semua','Kabupaten','Kota'] %}<option {{ 'selected' if t==tipe }}>{{ t }}</option>{% endfor %}</select></label>
+<label>Cari daerah<input name="cari" value="{{ cari }}"></label><button>Terapkan</button>
+<a href="{{ url_for('unduh', nama='data') }}">Unduh CSV</a></form><br>
+<div class="scroll">{{ data|safe }}</div>
+<h2>Statistik deskriptif</h2><div class="scroll">{{ desc|safe }}</div>
+<h2>Deteksi outlier (aturan IQR)</h2><div class="scroll">{{ outlier|safe }}</div>
+<h2>Distribusi variabel</h2>
+<form method="get" class="row"><input type="hidden" name="s" value="{{ s }}"><input type="hidden" name="tipe" value="{{ tipe }}"><input type="hidden" name="cari" value="{{ cari }}">
+<label>Variabel<select name="v" onchange="this.form.submit()">{% for c in cols %}<option {{ 'selected' if c==v }}>{{ c }}</option>{% endfor %}</select></label></form>
+<img src="data:image/png;base64,{{ f1 }}">
+<h2>Hubungan dengan persentase miskin</h2><img src="data:image/png;base64,{{ f2 }}">
+<h2>Korelasi Pearson</h2><img src="data:image/png;base64,{{ f3 }}">
+<div class="two"><div><h2>5 daerah termiskin</h2>{{ t5|safe }}</div><div><h2>5 daerah terendah</h2>{{ b5|safe }}</div></div>
+{% endblock %}
